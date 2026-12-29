@@ -10,12 +10,17 @@ public struct BackupScreen: View {
     @Environment(\.stepsyPalette) private var palette
     public let onBack: () -> Void
 
-    @State private var showFullExporter = false
-    @State private var showCsvExporter = false
+    @State private var exportMode: ExportMode?
     @State private var showImporter = false
     @State private var showLocationPrompt = false
     @State private var pendingLocationPath = ""
     @State private var openFrequencyAfterLocation = false
+
+    private enum ExportMode: String, Identifiable {
+        case fullJson
+        case legacyCsv
+        var id: String { rawValue }
+    }
 
     public init(vm: BackupViewModel, onBack: @escaping () -> Void) {
         self.vm = vm
@@ -97,7 +102,7 @@ public struct BackupScreen: View {
                                     if vm.locationSet {
                                         _ = vm.runImmediateBackupIfConfigured()
                                     } else {
-                                        showFullExporter = true
+                                        showFullExporter(true)
                                     }
                                 }
                             )
@@ -110,7 +115,7 @@ public struct BackupScreen: View {
                                 title: "Export to CSV",
                                 summary: "Steps only (date,steps), no hourly data. For spreadsheets and older versions.",
                                 systemIcon: "tablecells",
-                                action: { showCsvExporter = true }
+                                action: { exportMode = .legacyCsv }
                             )
                             .accessibilityIdentifier("backup_csv_row")
                         }
@@ -125,7 +130,8 @@ public struct BackupScreen: View {
                 ToastBannerView(message: toast, isSuccess: !vm.toastIsError)
                     .padding(.bottom, 24)
                     .onAppear {
-                        DispatchQueue.main.asyncAfter(deadline: .now() + 3.0) {
+                        Task { @MainActor in
+                            try? await Task.sleep(nanoseconds: 3_000_000_000)
                             vm.toastMessage = nil
                         }
                     }
@@ -172,26 +178,19 @@ public struct BackupScreen: View {
             .presentationBackground(.clear)
         }
         .fileExporter(
-            isPresented: $showFullExporter,
-            document: BackupDocument(data: vm.exportFullJSON(), contentType: .json),
-            contentType: .json,
-            defaultFilename: BackupScheduler.nextBackupFilename()
+            isPresented: Binding(
+                get: { exportMode != nil },
+                set: { if !$0 { exportMode = nil } }
+            ),
+            document: exportDocument,
+            contentType: exportContentType,
+            defaultFilename: exportFilename
         ) { result in
             if case .success = result {
                 vm.toastMessage = "Manual backup successful"
                 vm.toastIsError = false
             }
-        }
-        .fileExporter(
-            isPresented: $showCsvExporter,
-            document: BackupDocument(data: vm.exportLegacyCSV().data(using: .utf8) ?? Data(), contentType: .commaSeparatedText),
-            contentType: .commaSeparatedText,
-            defaultFilename: BackupScheduler.nextBackupFilename().replacingOccurrences(of: ".json", with: ".csv")
-        ) { result in
-            if case .success = result {
-                vm.toastMessage = "Manual backup successful"
-                vm.toastIsError = false
-            }
+            exportMode = nil
         }
         .fileImporter(
             isPresented: $showImporter,
@@ -227,6 +226,30 @@ public struct BackupScreen: View {
             .presentationDetents([.medium])
             .presentationBackground(.clear)
         }
+    }
+
+    private func showFullExporter(_ full: Bool) {
+        exportMode = full ? .fullJson : .legacyCsv
+    }
+
+    private var exportContentType: UTType {
+        exportMode == .legacyCsv ? .commaSeparatedText : .json
+    }
+
+    private var exportFilename: String {
+        let base = BackupScheduler.nextBackupFilename()
+        if exportMode == .legacyCsv {
+            return base.replacingOccurrences(of: ".json", with: ".csv")
+        }
+        return base
+    }
+
+    private var exportDocument: BackupDocument {
+        if exportMode == .legacyCsv {
+            let csv = vm.exportLegacyCSV()
+            return BackupDocument(data: csv.data(using: .utf8) ?? Data(), contentType: .commaSeparatedText)
+        }
+        return BackupDocument(data: vm.exportFullJSON(), contentType: .json)
     }
 }
 

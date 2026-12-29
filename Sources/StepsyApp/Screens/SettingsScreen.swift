@@ -205,7 +205,8 @@ public struct SettingsScreen: View {
                 ToastBannerView(message: toast, isSuccess: true)
                     .padding(.bottom, 24)
                     .onAppear {
-                        DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) {
+                        Task { @MainActor in
+                            try? await Task.sleep(nanoseconds: 2_500_000_000)
                             vm.toastMessage = nil
                         }
                     }
@@ -435,22 +436,29 @@ public struct SettingsScreen: View {
                         .font(.system(size: 13))
                         .foregroundColor(palette.accent)
                     PillSelectorView(
-                        options: [(180, "6 months"), (365, "1 year"), (1096, "3 years")],
+                        options: [
+                            (value: 180, label: "6 months"),
+                            (value: 365, label: "1 year"),
+                            (value: 1096, label: "3 years"),
+                        ],
                         selected: mockDays,
                         onSelect: { mockDays = $0 }
                     )
                     PillSelectorView(
-                        options: [(true, "With hourly data"), (false, "No hourly data")],
+                        options: [
+                            (value: true, label: "With hourly data"),
+                            (value: false, label: "No hourly data"),
+                        ],
                         selected: mockHourly,
                         onSelect: { mockHourly = $0 }
                     )
                     PillSelectorView(
-                        options: WalkEffort.allCases.map { ($0, $0.label) },
+                        options: WalkEffort.allCases.map { (value: $0, label: $0.label) },
                         selected: mockEffort,
                         onSelect: { mockEffort = $0 }
                     )
                     PillSelectorView(
-                        options: WalkFocus.allCases.map { ($0, $0.label) },
+                        options: WalkFocus.allCases.map { (value: $0, label: $0.label) },
                         selected: mockFocus,
                         onSelect: { mockFocus = $0 }
                     )

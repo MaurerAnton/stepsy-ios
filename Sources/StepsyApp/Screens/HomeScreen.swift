@@ -69,7 +69,8 @@ public struct HomeScreen: View {
                     .padding(.bottom, 78)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
                     .onAppear {
-                        DispatchQueue.main.asyncAfter(deadline: .now() + 2.4) {
+                        Task { @MainActor in
+                            try? await Task.sleep(nanoseconds: 2_400_000_000)
                             withAnimation {
                                 if vm.toastMessage?.id == toast.id {
                                     vm.toastMessage = nil
@@ -81,11 +82,6 @@ public struct HomeScreen: View {
         }
         .onAppear {
             vm.refreshAll()
-            DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) {
-                if simulatorStepInput.isEmpty && !vm.isTodayView && vm.pickedDay != nil {
-                    vm.jumpToToday()
-                }
-            }
         }
         .onChange(of: scenePhase) { phase in
             if phase == .active {
@@ -226,7 +222,7 @@ public struct HomeScreen: View {
     private var filterPillsRow: some View {
         let options = vm.filterOptions
         return PillSelectorView(
-            options: options.map { ($0.selection, $0.label) },
+            options: options.map { (value: $0.selection, label: $0.label) },
             selected: vm.pickedDay == nil ? vm.selection : (vm.pickedDay == vm.today ? .range(.today) : nil),
             onLongClick: { showMonthPicker = true },
             onSelect: { sel in vm.selectFilter(sel) }
@@ -393,13 +389,13 @@ public struct HomeScreen: View {
         PanelView {
             VStack(spacing: 10) {
                 HStack {
-                    let options: [(ChartView, String)] = {
-                        var list: [(ChartView, String)] = []
+                    let options: [(value: ChartView, label: String)] = {
+                        var list: [(value: ChartView, label: String)] = []
                         if vm.hourlyEnabled {
-                            list.append((.hourly, "Hourly"))
+                            list.append((value: .hourly, label: "Hourly"))
                         }
-                        list.append((.daily, "Daily"))
-                        list.append((.monthly, "Monthly"))
+                        list.append((value: .daily, label: "Daily"))
+                        list.append((value: .monthly, label: "Monthly"))
                         return list
                     }()
                     PillSelectorView(
@@ -704,8 +700,6 @@ public struct HomeScreen: View {
     }
 
     private var customPauseTimeSheet: some View {
-        let formatter = DateFormatter()
-        formatter.dateFormat = "HH:mm"
         let base = Calendar.current.date(from: DateComponents(hour: customPauseHour, minute: customPauseMinute)) ?? Date()
         return VStack(spacing: 16) {
             Text("Resume at time")

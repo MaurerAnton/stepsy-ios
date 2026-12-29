@@ -290,10 +290,10 @@ public struct OnboardingScreen: View {
 
             PillSelectorView(
                 options: [
-                    (0, "Off"),
-                    (5000, "5k"),
-                    (7000, "7k"),
-                    (10000, "10k"),
+                    (value: 0, label: "Off"),
+                    (value: 5000, label: "5k"),
+                    (value: 7000, label: "7k"),
+                    (value: 10000, label: "10k"),
                 ],
                 selected: goalPreset,
                 onSelect: { goalPreset = $0 }

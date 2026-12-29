@@ -49,7 +49,7 @@ public struct WidgetGalleryScreen: View {
             ScrollView {
                 VStack(spacing: 18) {
                     PillSelectorView(
-                        options: WidgetConfigType.allCases.map { ($0, $0.displayName) },
+                        options: WidgetConfigType.allCases.map { (value: $0, label: $0.displayName) },
                         selected: selectedType,
                         onSelect: { t in
                             selectedType = t
@@ -73,9 +73,9 @@ public struct WidgetGalleryScreen: View {
                         SettingRowView(title: "Step count format", systemIcon: "textformat.123", showChevron: false, action: nil)
                         PillSelectorView(
                             options: [
-                                (WidgetStepCountFormat.plain, "Plain"),
-                                (.delimited, "Formatted"),
-                                (.short, "Shortened"),
+                                (value: WidgetStepCountFormat.plain, label: "Plain"),
+                                (value: WidgetStepCountFormat.delimited, label: "Formatted"),
+                                (value: WidgetStepCountFormat.short, label: "Shortened"),
                             ],
                             selected: stepFormat,
                             onSelect: { stepFormat = $0 }
@@ -86,7 +86,7 @@ public struct WidgetGalleryScreen: View {
                         SettingDividerView()
                         SettingRowView(title: "Theme mode", systemIcon: "paintbrush", showChevron: false, action: nil)
                         PillSelectorView(
-                            options: WidgetThemeMode.allCases.map { ($0, $0.rawValue.capitalized) },
+                            options: WidgetThemeMode.allCases.map { (value: $0, label: $0.rawValue.capitalized) },
                             selected: themeMode,
                             onSelect: { themeMode = $0 }
                         )

@@ -51,7 +51,8 @@ public struct DailyGoalsScreen: View {
                 ToastBannerView(message: toast, isSuccess: true)
                     .padding(.bottom, 24)
                     .onAppear {
-                        DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) {
+                        Task { @MainActor in
+                            try? await Task.sleep(nanoseconds: 2_500_000_000)
                             vm.toastMessage = nil
                         }
                     }
@@ -77,8 +78,8 @@ public struct DailyGoalsScreen: View {
     // MARK: - Goal Hero Card
 
     private var goalHeroCard: some View {
-        var pillOptions: [(value: Int, label: String)] = vm.goalPresets.map { ($0.value, $0.label) }
-        pillOptions.append((-1, "Custom"))
+        var pillOptions: [(value: Int, label: String)] = vm.goalPresets.map { (value: $0.value, label: $0.label) }
+        pillOptions.append((value: -1, label: "Custom"))
         let selected: Int? = vm.isPresetGoal ? vm.goal : -1
 
         return PanelView {
@@ -141,8 +142,8 @@ public struct DailyGoalsScreen: View {
                 VStack(spacing: 12) {
                     PillSelectorView(
                         options: [
-                            (1, "One reminder"),
-                            (2, "Two reminders"),
+                            (value: 1, label: "One reminder"),
+                            (value: 2, label: "Two reminders"),
                         ],
                         selected: vm.twoReminders ? 2 : 1,
                         onSelect: { count in
@@ -277,10 +278,10 @@ public struct DailyGoalsScreen: View {
         return ChoiceOptionDialog(
             title: "Step notification",
             options: [
-                (0, "Off"),
-                (1, "Step count only"),
-                (2, "Step count + goal progress"),
-                (3, "Live notification (unstable)"),
+                (value: 0, label: "Off"),
+                (value: 1, label: "Step count only"),
+                (value: 2, label: "Step count + goal progress"),
+                (value: 3, label: "Live notification (unstable)"),
             ],
             selected: selectedChoice,
             onSelect: { choice in

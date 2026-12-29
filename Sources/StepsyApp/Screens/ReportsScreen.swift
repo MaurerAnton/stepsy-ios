@@ -334,10 +334,10 @@ public struct ReportsScreen: View {
 
             PillSelectorView(
                 options: [
-                    (ReportKind.week, "Week"),
-                    (ReportKind.month, "Month"),
-                    (ReportKind.year, "Year"),
-                    (ReportKind.custom, "Custom"),
+                    (value: ReportKind.week, label: "Week"),
+                    (value: ReportKind.month, label: "Month"),
+                    (value: ReportKind.year, label: "Year"),
+                    (value: ReportKind.custom, label: "Custom"),
                 ],
                 selected: vm.kind,
                 onSelect: { k in

@@ -2,6 +2,7 @@
 // Theme/StepsyTheme.swift - Light/Dark palette, color tokens, typography, and theme selection.
 
 import SwiftUI
+import UIKit
 import StepsyCore
 
 public struct StepsyPalette {
