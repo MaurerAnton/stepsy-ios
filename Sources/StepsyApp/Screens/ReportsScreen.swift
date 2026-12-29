@@ -170,9 +170,7 @@ public struct ReportsScreen: View {
                     selectedIndex: report.period.kind == .week ? vm.selectedWeekBarIndex : nil,
                     boldIndex: report.barIndexOfToday,
                     showValues: report.period.kind == .custom && report.bars.count <= 14,
-                    onBarClick: report.period.kind == .week ? { idx in
-                        vm.selectedWeekBarIndex = (vm.selectedWeekBarIndex == idx) ? nil : idx
-                    } : nil
+                    onBarClick: weekBarClickHandler
                 )
                 .frame(height: 160)
                 .padding(14)
@@ -185,6 +183,13 @@ public struct ReportsScreen: View {
             Text("\(label) · \(StepFormatters.stepsFormatted(Int(bar.steps)))")
                 .font(.system(size: 13))
                 .foregroundColor(palette.onSurface.opacity(0.65))
+        }
+    }
+
+    private var weekBarClickHandler: ((Int) -> Void)? {
+        guard vm.report?.period.kind == .week else { return nil }
+        return { idx in
+            vm.selectedWeekBarIndex = (vm.selectedWeekBarIndex == idx) ? nil : idx
         }
     }
 
