@@ -219,7 +219,7 @@ public struct SettingsScreen: View {
         )) { box in
             dialogSheet(for: box.dialog)
                 .presentationDetents([.medium, .large])
-                .presentationBackground(.clear)
+                .stepsyPresentationBackground(.clear)
         }
     }
 

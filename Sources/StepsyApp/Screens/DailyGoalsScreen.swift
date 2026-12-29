@@ -267,7 +267,7 @@ public struct DailyGoalsScreen: View {
             onDismiss: { vm.showGoalDialog = false }
         )
         .presentationDetents([.medium])
-        .presentationBackground(.clear)
+        .stepsyPresentationBackground(.clear)
     }
 
     private var stepNotificationChoiceSheet: some View {
@@ -294,7 +294,7 @@ public struct DailyGoalsScreen: View {
             onDismiss: { vm.showProgressChoiceDialog = false }
         )
         .presentationDetents([.medium])
-        .presentationBackground(.clear)
+        .stepsyPresentationBackground(.clear)
     }
 
     private var soundAndAlertsSheet: some View {
@@ -310,6 +310,6 @@ public struct DailyGoalsScreen: View {
             }
         }
         .presentationDetents([.medium])
-        .presentationBackground(.clear)
+        .stepsyPresentationBackground(.clear)
     }
 }

@@ -147,7 +147,7 @@ public struct BackupScreen: View {
                 onDismiss: { vm.showFrequencyDialog = false }
             )
             .presentationDetents([.medium])
-            .presentationBackground(.clear)
+            .stepsyPresentationBackground(.clear)
         }
         .sheet(isPresented: $showLocationPrompt) {
             StepsyDialogShell(
@@ -175,7 +175,7 @@ public struct BackupScreen: View {
                 }
             }
             .presentationDetents([.medium])
-            .presentationBackground(.clear)
+            .stepsyPresentationBackground(.clear)
         }
         .fileExporter(
             isPresented: Binding(
@@ -224,7 +224,7 @@ public struct BackupScreen: View {
                     .foregroundColor(palette.onSurface)
             }
             .presentationDetents([.medium])
-            .presentationBackground(.clear)
+            .stepsyPresentationBackground(.clear)
         }
     }
 

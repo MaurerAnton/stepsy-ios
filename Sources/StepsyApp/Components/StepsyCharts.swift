@@ -40,7 +40,7 @@ public struct HeroProgressBarView: View {
             if lead {
                 let lw = max(w * CGFloat(part), h)
                 let lapRect = CGRect(x: 0, y: 0, width: lw, height: h)
-                drawLap(&context, lap: full, rect: lapRect, radius: r, size: size, alpha: CGFloat(tipA))
+                drawLap(&context, lap: full, rect: lapRect, radius: r, size: size, alpha: tipA)
                 tipX = lw
             }
 

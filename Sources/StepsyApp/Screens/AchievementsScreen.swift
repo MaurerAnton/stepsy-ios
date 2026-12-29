@@ -121,7 +121,7 @@ public struct AchievementsScreen: View {
                let m = vm.milestones.first(where: { $0.milestone == id }) {
                 milestoneDetailSheet(m)
                     .presentationDetents([.medium])
-                    .presentationBackground(palette.dialogSurface)
+                    .stepsyPresentationBackground(palette.dialogSurface)
             }
         }
     }

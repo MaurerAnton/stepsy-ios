@@ -632,7 +632,7 @@ public struct HomeScreen: View {
             }
         )
         .presentationDetents([.medium])
-        .presentationBackground(.clear)
+        .stepsyPresentationBackground(.clear)
     }
 
     // MARK: - Pause Step Counting Sheet
@@ -674,7 +674,7 @@ public struct HomeScreen: View {
         }
         .padding(22)
         .presentationDetents([.medium])
-        .presentationBackground(palette.dialogSurface)
+        .stepsyPresentationBackground(palette.dialogSurface)
         .sheet(isPresented: $showPauseTimePicker) {
             customPauseTimeSheet
         }
@@ -725,7 +725,7 @@ public struct HomeScreen: View {
         }
         .padding(22)
         .presentationDetents([.medium])
-        .presentationBackground(palette.dialogSurface)
+        .stepsyPresentationBackground(palette.dialogSurface)
     }
 
     // MARK: - Filter Picker Sheet
@@ -740,7 +740,7 @@ public struct HomeScreen: View {
             onDismiss: { showMonthPicker = false }
         )
         .presentationDetents([.medium])
-        .presentationBackground(palette.dialogSurface)
+        .stepsyPresentationBackground(palette.dialogSurface)
     }
 }
 

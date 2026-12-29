@@ -406,7 +406,7 @@ public struct ReportsScreen: View {
         }
         .padding(22)
         .presentationDetents([.large])
-        .presentationBackground(palette.dialogSurface)
+        .stepsyPresentationBackground(palette.dialogSurface)
     }
 
     private var pickerHeatMap: [Date: Float] {

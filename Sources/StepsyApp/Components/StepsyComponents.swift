@@ -724,3 +724,14 @@ public struct NumberInputDialogView: View {
         }
     }
 }
+
+public extension View {
+    @ViewBuilder
+    func stepsyPresentationBackground(_ color: Color) -> some View {
+        if #available(iOS 16.4, *) {
+            self.presentationBackground(color)
+        } else {
+            self
+        }
+    }
+}
