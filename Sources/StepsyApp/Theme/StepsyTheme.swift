@@ -110,17 +110,30 @@ public extension Color {
     }
 
     var redComponent: Double {
-        UIColor(self).cgColor.components?.first ?? 0
+        var r: CGFloat = 0
+        var g: CGFloat = 0
+        var b: CGFloat = 0
+        var a: CGFloat = 0
+        UIColor(self).getRed(&r, green: &g, blue: &b, alpha: &a)
+        return Double(r)
     }
 
     var greenComponent: Double {
-        let comps = UIColor(self).cgColor.components
-        return (comps?.count ?? 0) >= 2 ? (comps?[1] ?? 0) : 0
+        var r: CGFloat = 0
+        var g: CGFloat = 0
+        var b: CGFloat = 0
+        var a: CGFloat = 0
+        UIColor(self).getRed(&r, green: &g, blue: &b, alpha: &a)
+        return Double(g)
     }
 
     var blueComponent: Double {
-        let comps = UIColor(self).cgColor.components
-        return (comps?.count ?? 0) >= 3 ? (comps?[2] ?? 0) : 0
+        var r: CGFloat = 0
+        var g: CGFloat = 0
+        var b: CGFloat = 0
+        var a: CGFloat = 0
+        UIColor(self).getRed(&r, green: &g, blue: &b, alpha: &a)
+        return Double(b)
     }
 }
 

@@ -615,7 +615,6 @@ public struct MonthCalendarView: View {
             .padding(.vertical, 4)
 
             // 6 row x 7 col grid
-            let totalCells = 42
             let cells = grid.cells
             VStack(spacing: 4) {
                 ForEach(0..<6, id: \.self) { week in

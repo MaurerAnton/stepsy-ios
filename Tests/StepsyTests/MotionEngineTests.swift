@@ -10,7 +10,7 @@ final class MotionEngineTests: XCTestCase {
     private var notif: GoalNotificationEngine!
     private var timedPause: TimedPauseManager!
     private var engine: MotionEngine!
-    private var fakeNowMs: Int64 = 1_781_500_400_000 // 2026-06-15T07:00:00Z
+    private var fakeNowMs: Int64 = 1_781_506_800_000 // 2026-06-15T07:00:00Z
     private var inVehicle = false
 
     override func setUpWithError() throws {
@@ -18,11 +18,12 @@ final class MotionEngineTests: XCTestCase {
         prefs = AppPreferences(suiteName: suite)
         prefs.clearAllForTests()
         prefs.onboardingCompleted = true
+        let utc = TimeZone(secondsFromGMT: 0)!
         db = try StepsDatabase.makeInMemory(todayProvider: { [weak self] in
             StepFormatters.todayDateString(
                 rule: self?.prefs.dayStartRule ?? DayStartRule(),
                 nowMs: self?.fakeNowMs ?? 0,
-                timeZone: TimeZone(secondsFromGMT: 0)!
+                timeZone: utc
             )
         })
         notif = GoalNotificationEngine(preferences: prefs, nowProvider: { [weak self] in
@@ -41,6 +42,8 @@ final class MotionEngineTests: XCTestCase {
             isInVehicleProvider: { [weak self] in self?.inVehicle ?? false }
         )
         engine.bootstrap()
+        // Prime cumulative counter baseline at 0 so subsequent readings add exact deltas.
+        engine.handleCounterReading(0)
     }
 
     override func tearDown() {
@@ -70,6 +73,7 @@ final class MotionEngineTests: XCTestCase {
 
     func testVehicleFilterSuppressesSteps() {
         prefs.vehicleFilterEnabled = true
+        engine.refreshCachedSettings()
         engine.handleCounterReading(50)
         XCTAssertEqual(engine.state.todaySteps, 50)
 
@@ -120,7 +124,6 @@ final class MotionEngineTests: XCTestCase {
         engine.handleCounterReading(100)
         engine.handleCounterReading(450)
         let slots = db.loadSlots(date: engine.state.currentDate)
-        // 07:00 UTC => slot 7
         XCTAssertEqual(slots[7], 450)
         XCTAssertEqual(slots.reduce(0, +), 450)
     }
@@ -201,11 +204,12 @@ final class MotionEngineTests: XCTestCase {
     }
 
     func testImportHoldPreventsDatabaseWrites() {
+        engine.handleCounterReading(7000)
         engine.setImportHold(true)
-        engine.forceUpdate(todaySteps: 7000, date: "2026-06-15")
-        XCTAssertEqual(db.getSumSteps("2026-06-15", "2026-06-15"), 0)
+        engine.handleStepUpdate()
+        XCTAssertEqual(db.getSumSteps(engine.state.currentDate, engine.state.currentDate), 0)
         engine.setImportHold(false)
         engine.handleStepUpdate()
-        XCTAssertEqual(db.getSumSteps("2026-06-15", "2026-06-15"), 7000)
+        XCTAssertEqual(db.getSumSteps(engine.state.currentDate, engine.state.currentDate), 7000)
     }
 }

@@ -23,7 +23,7 @@ final class AchievementsAndNotificationsTests: XCTestCase {
         XCTAssertEqual(res.goalReachedDays, 5)
         XCTAssertEqual(res.top3Days.map { $0.steps }, [58000, 15500, 13000])
         XCTAssertEqual(res.longestStreak?.days, 3)
-        XCTAssertEqual(res.bestWeek?.steps, 83500) // Jun 8 + Jun 9
+        XCTAssertEqual(res.bestWeek?.steps, 73500) // Jun 8 (15500) + Jun 9 (58000)
         XCTAssertEqual(res.bestMonth?.yearMonth, "2026-06")
         XCTAssertEqual(res.milestones.map { $0.milestone }, [10_000, 50_000, 100_000])
         XCTAssertEqual(res.milestones.last?.date, "2026-06-09")

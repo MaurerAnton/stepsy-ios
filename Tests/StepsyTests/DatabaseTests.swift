@@ -161,5 +161,8 @@ final class DatabaseTests: XCTestCase {
         let migDb = try StepsDatabase(path: tmpPath)
         try migDb.migrateFromV1TimestampTable()
         XCTAssertEqual(migDb.getSumSteps("2026-01-01", "2026-01-01"), 4000)
+        // Second migration should be idempotent
+        try migDb.migrateFromV1TimestampTable()
+        XCTAssertEqual(migDb.getSumSteps("2026-01-01", "2026-01-01"), 4000)
     }
 }

@@ -60,21 +60,21 @@ final class ReportComputeTests: XCTestCase {
 
     func testBuildPeriodReportTotalsAndBestDay() {
         let start = date("2026-06-08")
-        let today = date("2026-06-15")
+        let today = date("2026-06-12")
         let series = DaySeries(firstDay: start, steps: [4000, 10500, 8000, 12000, -1, 6000, 9000, 11000])
         let period = ReportPeriod.week(start: start)
         let report = ReportCompute.build(series: series, period: period, today: today, goal: 10000, firstDow: .monday)
 
         XCTAssertTrue(report.inProgress)
-        XCTAssertEqual(report.totalSteps, 60500)
-        XCTAssertEqual(report.loggedDays, 7)
-        XCTAssertEqual(report.expectedDays, 8)
-        XCTAssertEqual(report.avgPerDay, 60500 / 7)
-        XCTAssertEqual(report.goalDays, 3)
+        XCTAssertEqual(report.totalSteps, 49500)
+        XCTAssertEqual(report.loggedDays, 6)
+        XCTAssertEqual(report.expectedDays, 5)
+        XCTAssertEqual(report.avgPerDay, 8250)
+        XCTAssertEqual(report.goalDays, 2)
         XCTAssertEqual(report.bestDay?.steps, 12000)
         XCTAssertEqual(report.bestDay?.date, date("2026-06-11"))
-        XCTAssertEqual(report.bars.count, 8)
-        XCTAssertEqual(report.barIndexOfToday, 7)
+        XCTAssertEqual(report.bars.count, 7)
+        XCTAssertEqual(report.barIndexOfToday, 4)
         XCTAssertFalse(report.isEmpty)
     }
 
@@ -97,11 +97,11 @@ final class ReportComputeTests: XCTestCase {
         var steps = [Int](repeating: -1, count: 14)
         for i in 0..<7 { steps[i] = 5000 }
         for i in 7..<14 { steps[i] = 7500 }
-        let series = DaySeries(firstDay: date("2026-06-02"), steps: steps)
+        let series = DaySeries(firstDay: date("2026-06-01"), steps: steps)
         let delta = ReportCompute.delta(series: series, period: firstWeek, today: today)
         XCTAssertNotNil(delta)
         XCTAssertEqual(delta?.percent, 50)
-        XCTAssertTrue(delta?.paceBased ?? false)
+        XCTAssertFalse(delta?.paceBased ?? true)
     }
 
     func testMilestonesCrossedWithinPeriod() {

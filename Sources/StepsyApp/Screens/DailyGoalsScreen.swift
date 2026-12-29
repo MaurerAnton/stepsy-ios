@@ -100,7 +100,7 @@ public struct DailyGoalsScreen: View {
                     selected: selected,
                     onSelect: { value in
                         if value < 0 {
-                            customGoalText = vm.goal > 0 ? "\(vm.goal)" : ""
+                            customGoalText = ""
                             vm.showGoalDialog = true
                         } else {
                             vm.setGoal(value)

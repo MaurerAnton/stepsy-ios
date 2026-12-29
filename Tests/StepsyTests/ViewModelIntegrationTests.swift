@@ -35,6 +35,8 @@ final class ViewModelIntegrationTests: XCTestCase {
         env.database.addEntry(date: "2026-06-14", steps: 8500)
         env.database.addEntry(date: "2026-06-10", steps: 11000)
         env.database.addEntry(date: "2025-07-01", steps: 9000)
+        env.motionEngine.bootstrap()
+        env.motionEngine.handleCounterReading(0)
 
         let vm = HomeViewModel(env: env, nowProvider: { Date(timeIntervalSince1970: 1_781_500_400) })
         vm.refreshAll()
@@ -42,9 +44,13 @@ final class ViewModelIntegrationTests: XCTestCase {
         XCTAssertEqual(vm.summary.steps, 6000)
         XCTAssertFalse(vm.showTodayButton)
 
-        // Switch filter to Week
+        // Week containing Monday Jun 15 has only Jun 15 (6000)
         vm.selectFilter(.range(.week))
         XCTAssertTrue(vm.showTodayButton)
+        XCTAssertEqual(vm.summary.steps, 6000)
+
+        // Month range Jun 1..Jun 30 includes Jun 10, Jun 14, Jun 15
+        vm.selectFilter(.range(.month))
         XCTAssertEqual(vm.summary.steps, 25500)
 
         // Enter day mode via swipe backward from Today

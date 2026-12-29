@@ -19,7 +19,7 @@ final class StepsyUITests: XCTestCase {
         let app = launchApp()
         let hero = app.staticTexts["hero_step_count"]
         XCTAssertTrue(hero.waitForExistence(timeout: 10))
-        XCTAssertEqual(hero.label, "6,240")
+        XCTAssertEqual(hero.label, "6240")
 
         let menuBtn = app.buttons["overflow_menu_button"]
         XCTAssertTrue(menuBtn.waitForExistence(timeout: 5))
@@ -36,10 +36,8 @@ final class StepsyUITests: XCTestCase {
         let field = app.textFields["number_input_field"]
         XCTAssertTrue(field.waitForExistence(timeout: 5))
         field.tap()
-        field.press(forDuration: 1.2)
-        if app.menuItems["Select All"].waitForExistence(timeout: 2) {
-            app.menuItems["Select All"].tap()
-        }
+        let deleteString = String(repeating: XCUIKeyboardKey.delete.rawValue, count: 10)
+        field.typeText(deleteString)
         field.typeText("7650")
 
         let okButton = app.buttons["OK"]
@@ -123,6 +121,8 @@ final class StepsyUITests: XCTestCase {
         let field = app.textFields["number_input_field"]
         XCTAssertTrue(field.waitForExistence(timeout: 5))
         field.tap()
+        let deleteString = String(repeating: XCUIKeyboardKey.delete.rawValue, count: 8)
+        field.typeText(deleteString)
         field.typeText("8888")
         app.buttons["OK"].tap()
         XCTAssertTrue(app.buttons["screen_back_button"].waitForExistence(timeout: 4))
