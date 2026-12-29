@@ -2,6 +2,7 @@
 // Screens/ReportsScreen.swift - Period comparison reports, insights, charts, time-of-day rhythm, and milestones.
 
 import SwiftUI
+import Combine
 import StepsyCore
 
 public struct ReportsScreen: View {

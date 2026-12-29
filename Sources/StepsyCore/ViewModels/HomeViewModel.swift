@@ -2,6 +2,7 @@
 // ViewModels/HomeViewModel.swift - Dashboard state machine for day/range/month navigation, charts, calendar, and edits.
 
 import Foundation
+import Combine
 
 @MainActor
 public final class HomeViewModel: ObservableObject {

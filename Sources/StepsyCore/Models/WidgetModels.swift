@@ -96,7 +96,7 @@ public enum WidgetStepCountFormat: String, Codable, CaseIterable, Sendable {
         case .delimited:
             return StepFormatters.formatSteps(steps)
         case .short:
-            return StepFormatters.formatShortStepsDecimal(steps)
+            return StepFormatters.formatShortStepsDecimal(Int64(steps))
         }
     }
 }

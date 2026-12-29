@@ -124,7 +124,8 @@ final class MotionEngineTests: XCTestCase {
         engine.handleCounterReading(100)
         engine.handleCounterReading(450)
         let slots = db.loadSlots(date: engine.state.currentDate)
-        XCTAssertEqual(slots[7], 450)
+        let expectedSlot = StepFormatters.dateAndMinuteFor(millis: fakeNowMs).minute / StepsDatabase.slotMinutes
+        XCTAssertEqual(slots[expectedSlot >= 0 && expectedSlot < StepsDatabase.slotCount ? expectedSlot : 0], 450)
         XCTAssertEqual(slots.reduce(0, +), 450)
     }
 

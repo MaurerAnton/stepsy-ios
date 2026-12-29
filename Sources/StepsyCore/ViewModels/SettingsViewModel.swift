@@ -2,6 +2,7 @@
 // ViewModels/SettingsViewModel.swift - Settings screen state, dialogs, validation, and debug tools.
 
 import Foundation
+import Combine
 
 @MainActor
 public final class SettingsViewModel: ObservableObject {
@@ -196,7 +197,7 @@ public final class SettingsViewModel: ObservableObject {
             env.motionEngine.clearHourlyDataInMemoryAndDb()
             env.reportDataStore.invalidate()
         } else if !enabled {
-            env.motionEngine.state.hourlyEnabled = false
+            env.motionEngine.setHourlyEnabledCached(false)
         }
     }
 

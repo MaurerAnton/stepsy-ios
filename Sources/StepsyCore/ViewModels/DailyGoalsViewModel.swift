@@ -2,6 +2,7 @@
 // ViewModels/DailyGoalsViewModel.swift - Daily goal presets, custom target, and encouraging reminder sliders.
 
 import Foundation
+import Combine
 
 @MainActor
 public final class DailyGoalsViewModel: ObservableObject {

@@ -165,7 +165,7 @@ final class ReportComputeTests: XCTestCase {
         let suite = "com.maureranton.stepsy.tests.report.\(UUID().uuidString)"
         let prefs = AppPreferences(suiteName: suite)
         prefs.clearAllForTests()
-        let db = try! StepsDatabase.makeInMemory()
+        let db = try! StepsDatabase.makeInMemory(todayProvider: { "2026-06-15" })
         db.addEntry(date: "2026-06-10", steps: 4000)
         db.addEntry(date: "2026-06-11", steps: 6000)
         let store = ReportDataStore(database: db, preferences: prefs)

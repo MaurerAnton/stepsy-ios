@@ -2,6 +2,7 @@
 // ViewModels/WidgetConfigViewModel.swift - Widget configuration editor state for all 4 Stepsy widget species.
 
 import Foundation
+import Combine
 
 @MainActor
 public final class WidgetConfigViewModel: ObservableObject {

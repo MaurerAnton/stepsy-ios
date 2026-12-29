@@ -2,6 +2,7 @@
 // ViewModels/OnboardingViewModel.swift - Onboarding flow sequencing, restore states, and setup gap evaluation.
 
 import Foundation
+import Combine
 
 public enum OnboardingStep: String, CaseIterable, Sendable {
     case welcome

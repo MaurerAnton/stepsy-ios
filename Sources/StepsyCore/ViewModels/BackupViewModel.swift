@@ -2,6 +2,7 @@
 // ViewModels/BackupViewModel.swift - Backup export/import UI coordination, scheduling state, and file handling.
 
 import Foundation
+import Combine
 
 @MainActor
 public final class BackupViewModel: ObservableObject {

@@ -2,6 +2,7 @@
 // ViewModels/ReportsViewModel.swift - Reports screen period navigation, metrics, heat, milestones, and day parts.
 
 import Foundation
+import Combine
 
 @MainActor
 public final class ReportsViewModel: ObservableObject {
@@ -172,7 +173,7 @@ public final class ReportsViewModel: ObservableObject {
         if let r = pickerRange {
             return StepFormatters.daysBetween(r.start, r.end) + 1
         }
-        if let a = pickerAnchor {
+        if pickerAnchor != nil {
             return 1
         }
         return 0

@@ -2,6 +2,7 @@
 // ViewModels/AchievementsViewModel.swift - Achievements screen state, milestone dialogs, and bell toggle.
 
 import Foundation
+import Combine
 
 @MainActor
 public final class AchievementsViewModel: ObservableObject {

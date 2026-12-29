@@ -125,6 +125,10 @@ public final class MotionEngine {
         state.hourlyEnabled = preferences.hourlyBreakdown
     }
 
+    public func setHourlyEnabledCached(_ enabled: Bool) {
+        state.hourlyEnabled = enabled
+    }
+
     public func todayDateString() -> String {
         preferences.refreshDayStartRule()
         return StepFormatters.todayDateString(rule: preferences.dayStartRule, nowMs: nowProvider())
