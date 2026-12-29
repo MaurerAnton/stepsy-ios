@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: GPL-3.0-only
+.DS_Store
+*.xcodeproj
+*.xcworkspace
+DerivedData/
+build-test/
+build-ios/
+.build/
+.swiftpm/
+__pycache__/
+*.pyc
+*.xcuserstate
+xcuserdata/

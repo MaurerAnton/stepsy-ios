@@ -1,0 +1,31 @@
+Stepsy iOS Native Port
+Copyright (C) 2026 Anton Maurer
+Copyright (C) Upstream Stepsy Authors and Contributors
+
+This repository is a native iOS (Swift + SwiftUI) port of Stepsy:
+  Upstream project: https://github.com/nvllz/stepsy
+  Upstream author: nvllz (https://github.com/nvllz)
+  Upstream origin: MotionMate by 0xf4b1 (https://github.com/0xf4b1/motionmate)
+  Upstream commit ported: 2107beb (Stepsy v2.x series)
+  Upstream license: GNU General Public License v3.0 only (GPL-3.0-only)
+
+Original Android implementation and design:
+  Copyright (C) nvllz and Stepsy contributors
+  Licensed under GNU General Public License v3.0 only (GPL-3.0-only)
+
+iOS port implementation, Swift core engines, SwiftUI screens, and tests:
+  Copyright (C) 2026 Anton Maurer
+  Licensed under GNU General Public License v3.0 only (GPL-3.0-only)
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
